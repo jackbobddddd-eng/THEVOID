@@ -1,0 +1,81 @@
+body, html { 
+    margin: 0; padding: 0; width: 100%; height: 100%; 
+    overflow: hidden; background: #000; font-family: 'Courier New', monospace; 
+}
+
+#game-wrap { position: relative; width: 100vw; height: 100vh; background: #000; }
+canvas { width: 100%; height: 100%; display: block; }
+
+#minimap {
+    position: absolute; top: 20px; right: 20px;
+    width: 150px; height: 150px;
+    background: rgba(0,0,0,0.9); border: 1px solid #400;
+    z-index: 60; opacity: 0.5;
+}
+
+#ui { position: absolute; top: 20px; left: 20px; z-index: 50; color: #f00; pointer-events: none; }
+.stat { font-size: 1.2rem; margin-bottom: 5px; text-shadow: 2px 2px #000; letter-spacing: 2px; }
+#warning { color: yellow; font-weight: bold; animation: blink 0.5s infinite; text-shadow: 0 0 10px red; }
+
+.overlay { 
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+    background: #000; display: flex; flex-direction: column; 
+    justify-content: center; align-items: center; z-index: 100; 
+}
+
+.glitch { font-size: 4rem; color: #700; margin-bottom: 30px; letter-spacing: 5px; animation: jitter 0.1s infinite; }
+
+.btn { 
+    background: transparent; color: #fff; border: 1px solid #700; 
+    padding: 15px 40px; cursor: pointer; font-family: inherit; 
+    text-transform: uppercase; transition: 0.3s;
+}
+.btn:hover { background: #700; color: #fff; box-shadow: 0 0 30px #f00; }
+
+#vignette {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle, transparent 10%, #000 95%);
+    pointer-events: none; z-index: 10;
+}
+
+#static-effect {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: url('https://upload.wikimedia.org/wikipedia/commons/5/5a/Static_tv_noise.gif');
+    opacity: 0.06; pointer-events: none; z-index: 5;
+}
+
+/* Jumpscare CSS */
+#jumpscare {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: #000; z-index: 1000; overflow: hidden;
+}
+
+#noise-layer {
+    position: absolute; width: 200%; height: 200%;
+    background: url('https://upload.wikimedia.org/wikipedia/commons/5/5a/Static_tv_noise.gif');
+    opacity: 0.4; animation: noiseShift 0.1s steps(2) infinite;
+}
+
+#monster-silhouette {
+    position: absolute; width: 100%; height: 100%;
+    background: radial-gradient(circle, #400 0%, #000 70%);
+    animation: lunge 0.4s ease-in forwards;
+}
+
+#blood-overlay {
+    position: absolute; width: 100%; height: 100%;
+    box-shadow: inset 0 0 150px #f00; opacity: 0;
+    animation: bloodPulse 0.1s infinite;
+}
+
+.scare-text {
+    position: absolute; width: 100%; text-align: center;
+    bottom: 15%; color: #f00; font-size: 6vw; font-weight: 900;
+    filter: blur(1px); letter-spacing: 15px;
+}
+
+@keyframes jitter { 0% { transform: translate(2px, -2px); } 50% { transform: translate(-2px, 2px); color: #f00; } 100% { transform: translate(0,0); } }
+@keyframes noiseShift { 0% { transform: translate(-5%, -5%); } 100% { transform: translate(5%, 5%); } }
+@keyframes lunge { 0% { transform: scale(0.4); filter: brightness(1); } 100% { transform: scale(4); filter: brightness(4) invert(1); } }
+@keyframes bloodPulse { 0% { opacity: 0.9; } 100% { opacity: 0.3; } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }

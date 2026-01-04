@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOID WALKER: LINCOLN PROTOCOL</title>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: 'Courier New', monospace; }
+        #game-wrap { position: relative; width: 100vw; height: 100vh; background: #000; }
+        #canvas { width: 100%; height: 100%; display: block; filter: contrast(1.5) brightness(1.1); }
+        #minimap { position: absolute; top: 20px; right: 20px; width: 180px; height: 180px; background: rgba(10,0,0,0.9); border: 1px solid #f00; z-index: 60; box-shadow: 0 0 15px #300; }
+        #ui { position: absolute; top: 20px; left: 20px; z-index: 50; color: #f00; pointer-events: none; }
+        .stat { font-size: 1.2rem; margin-bottom: 5px; text-shadow: 2px 2px #000; letter-spacing: 2px; font-weight: bold; }
+        
+        #ghost-text { 
+            position: absolute; color: #f00; font-weight: bold; font-size: 1.8rem; 
+            z-index: 150; display: none; pointer-events: none; text-shadow: 0 0 12px #f00;
+            text-transform: uppercase; text-align: center; width: auto;
+        }
+
+        #map-flash { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: none; z-index: 200; filter: grayscale(1) contrast(2) brightness(0.5); }
+        .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #000; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 100; color: #f00; }
+        .glitch { font-size: 4rem; margin-bottom: 30px; letter-spacing: 10px; font-weight: 900; }
+        .btn { background: transparent; color: #f00; border: 2px solid #f00; padding: 15px 45px; cursor: pointer; font-family: inherit; font-weight: bold; text-transform: uppercase; transition: 0.2s; }
+        .btn:hover { background: #f00; color: #000; box-shadow: 0 0 30px #f00; }
+    </style>
+</head>
+<body>
+    <div id="game-wrap">
+        <div id="ghost-text"></div>
+        <img id="map-flash" src="" alt="SIGNAL ACQUIRED">
+        <canvas id="canvas"></canvas>
+        <canvas id="minimap"></canvas>
+        <div id="ui">
+            <div class="stat">DEPTH: <span id="lvl">1</span></div>
+            <div class="stat">SIGNAL: <span id="m-dist">0</span>%</div>
+        </div>
+        <div id="menu" class="overlay">
+            <h1 class="glitch">VOID WALKER</h1>
+            <button id="perm-btn" class="btn" onclick="triggerMacPopup()">GRANT PERMISSION</button>
+            <button id="start-btn" class="btn" onclick="initGameSession()" style="display:none;">ENTER THE VOID</button>
+        </div>
+        <div id="win-screen" class="overlay" style="display:none;">
+            <h1 class="glitch">DEPTH CLEARED</h1>
+            <button class="btn" onclick="nextLevel()">DESCEND</button>
+        </div>
+        <div id="death-screen" class="overlay" style="display:none;">
+            <h1 class="glitch">SIGNAL LOST</h1>
+            <button class="btn" onclick="startGame(level)">REBOOT</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
